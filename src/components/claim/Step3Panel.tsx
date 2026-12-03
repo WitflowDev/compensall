@@ -14,6 +14,7 @@ import {
 import { FieldIssue, focusClaimField } from "@/components/claim/FieldIssue";
 import { ACTION_BTN, FIELD_INPUT, FIELD_LABEL, fieldControlClass } from "@/components/claim/claim-ui";
 import PhoneInputField from "@/components/claim/PhoneInputField";
+import ClaimFeesDialog from "@/components/claim/ClaimFeesDialog";
 import PowerOfAttorneyDocument from "@/components/claim/PowerOfAttorneyDocument";
 import { useRouter } from "@/i18n/routing";
 import { claimDocumentUrl, markClaimReloadRestore, saveClaimReturn, type ClaimReturnSignature } from "@/lib/claim-return";
@@ -31,6 +32,8 @@ import { storeEnhancedConversionUserData } from "@/lib/enhanced-conversion";
 import { gtmId } from "@/lib/gtm";
 import { afterNextPaint } from "@/lib/after-next-paint";
 import { formatPoaDate } from "@/lib/poa-content";
+import { estimateCompensationFromRoute, prefersEuroCompensationDisplay } from "@/lib/compensation-estimate";
+import { isBrazilianLocale } from "@/lib/public-copy";
 import { isBlankOrValidClaimPhone, isValidClaimPhone, toE164Phone } from "@/lib/phone";
 
 const DRAFT_HEARTBEAT_MS = 60_000;
@@ -205,6 +208,15 @@ export default function Step3Panel({
 }: Step3PanelProps) {
   const t = useTranslations("claim.step3");
   const tCommon = useTranslations("common");
+  const compensationAmount = useMemo(() => {
+    if (isBrazilianLocale(locale)) return t("brazilAmount");
+    return (
+      estimateCompensationFromRoute(flight.routeFrom, flight.routeTo, {
+        preferEuroDisplay: prefersEuroCompensationDisplay(locale),
+        locale,
+      })?.amountLabel ?? null
+    );
+  }, [flight.routeFrom, flight.routeTo, locale, t]);
   const router = useRouter();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const isDrawingRef = useRef(false);
@@ -226,6 +238,7 @@ export default function Step3Panel({
   const [expensesReceipts, setExpensesReceipts] = useState<File | null>(null);
   const [otherDocuments, setOtherDocuments] = useState<File[]>([]);
   const [whatHappened, setWhatHappened] = useState("");
+  const [feesOpen, setFeesOpen] = useState(false);
   const [docErrors, setDocErrors] = useState<Partial<Record<"passport" | "booking" | "expenses" | "other", string>>>({});
   const [forcedPayload, setForcedPayload] = useState(false);
 
@@ -1153,6 +1166,7 @@ export default function Step3Panel({
             );
           })}
           <p className="text-[#7b8094] text-xs sm:text-sm leading-relaxed">{t("documentsHint")}</p>
+          <p className="text-[#1f3664] text-sm leading-relaxed">{t("documentsSecure")}</p>
           {payloadNotice && (
             <p id="claim-documents-error" role="alert" className="text-sm leading-snug text-[#e82828]">
               {payloadNotice.message}
@@ -1279,6 +1293,13 @@ export default function Step3Panel({
             </div>
           </div>
 
+          {compensationAmount && (
+            <p className="rounded-xl bg-[#eef6ff] px-4 py-3 text-sm font-semibold leading-snug text-[#1f3664] sm:text-base">
+              {t("goodNews", { amount: compensationAmount })}
+            </p>
+          )}
+          <p className="text-sm leading-relaxed text-[#1f3664]">{t("signAuthorise")}</p>
+
           <div>
             <div className="flex items-center justify-between mb-2">
               <label className={FIELD_LABEL}>{t("yourSignature")}</label>
@@ -1307,7 +1328,19 @@ export default function Step3Panel({
               onTouchCancel={endStroke}
             />
             <p className="text-[#7b8094] text-xs mt-2">{t("drawSignatureHint")}</p>
+            <p className="text-[#5a6d8f] text-xs mt-2 leading-relaxed">{t("signatureMatchId")}</p>
+            <p className="text-sm text-[#1f3664] mt-3 leading-relaxed">
+              {t("noWinFee")}{" "}
+              <button
+                type="button"
+                onClick={() => setFeesOpen(true)}
+                className="font-bold text-[#2669f3] underline"
+              >
+                {t("seeFees")}
+              </button>
+            </p>
           </div>
+          <ClaimFeesDialog locale={locale} open={feesOpen} onClose={() => setFeesOpen(false)} />
 
           {signError && (
             <p className="text-sm text-[#e82828]" role="alert">

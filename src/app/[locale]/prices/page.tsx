@@ -10,6 +10,7 @@ import { buildLocalizedPageMetadata } from "@/lib/i18n-metadata";
 
 type PricesPageProps = {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ embed?: string | string[] }>;
 };
 
 const H2 = "scroll-mt-28 font-bold text-[#1f3664] text-lg mb-2 mt-8 first:mt-0";
@@ -21,8 +22,10 @@ export async function generateMetadata({ params }: PricesPageProps): Promise<Met
   return buildLocalizedPageMetadata(locale as AppLocale, "/prices", "prices");
 }
 
-export default async function PricesPage({ params }: PricesPageProps) {
+export default async function PricesPage({ params, searchParams }: PricesPageProps) {
   const { locale } = await params;
+  const { embed: embedParam } = await searchParams;
+  const embed = (Array.isArray(embedParam) ? embedParam[0] : embedParam) === "1";
   setRequestLocale(locale);
 
   const brazilian = locale === "pt-BR";
@@ -30,7 +33,7 @@ export default async function PricesPage({ params }: PricesPageProps) {
 
   if (brazilian) {
     return (
-      <LegalPageShell title={t("title")} breadcrumbLabel={t("breadcrumb")} summary={t("summary")}>
+      <LegalPageShell title={t("title")} breadcrumbLabel={t("breadcrumb")} summary={t("summary")} embed={embed}>
         <div className="mb-6 p-4 bg-[#f0f5ff] rounded-xl border border-[#d5e0f9]">
           <p className="text-sm text-muted leading-relaxed">
             <strong className="text-[#1f3664]">{t("noWinNoFeeIntro")}</strong>{" "}
@@ -106,7 +109,7 @@ export default async function PricesPage({ params }: PricesPageProps) {
   const id = (index: number) => toc[index].id;
 
   return (
-    <LegalPageShell title={t("title")} breadcrumbLabel={t("breadcrumb")} summary={t("summary")}>
+    <LegalPageShell title={t("title")} breadcrumbLabel={t("breadcrumb")} summary={t("summary")} embed={embed}>
       <ArticleWithToc items={toc}>
         <h2 id={id(0)} className={H2}>
           {t("general.title")}

@@ -10,6 +10,8 @@ type LegalPageShellProps = {
   breadcrumbLabel: string;
   summary: string;
   children: ReactNode;
+  /** Prices opened from the claim form: the article only, without the site header. */
+  embed?: boolean;
 };
 
 export default async function LegalPageShell({
@@ -17,8 +19,19 @@ export default async function LegalPageShell({
   breadcrumbLabel,
   summary,
   children,
+  embed = false,
 }: LegalPageShellProps) {
   const t = await getTranslations("common");
+
+  if (embed) {
+    return (
+      <div className="bg-white px-6 py-6 text-[#1f3664]">
+        <h1 className="font-bold text-2xl text-[#1f3664] mb-2">{title}</h1>
+        <p className="text-sm text-[#5a6d8f] mb-6 leading-relaxed">{summary}</p>
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#f8faff] flex flex-col">

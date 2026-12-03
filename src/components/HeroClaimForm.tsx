@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { startTransition, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import ClaimReassurance from "@/components/claim/ClaimReassurance";
+import { Link } from "@/i18n/routing";
 import Step1Upload from "@/components/claim/Step1Upload";
 import type { ClaimResumePrefill, ClaimSubmitPayload } from "@/components/claim/Step3Panel";
 
@@ -766,6 +767,12 @@ export default function HeroClaimForm() {
           </div>
         </div>
       )}
+      <p className="px-4 pb-6 text-sm text-[#5a6d8f] sm:px-6 xl:px-8">
+        {tStep3("anyQuestion")}{" "}
+        <Link href="/faq" className="font-bold text-[#2669f3] hover:underline">
+          {tStep3("seeFaq")}
+        </Link>
+      </p>
     </div>
   );
 }

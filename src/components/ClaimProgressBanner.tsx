@@ -17,7 +17,13 @@ export default function ClaimProgressBanner() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const refresh = () => setOpen(claimProgressBannerVisible(peekClaimProgress()));
+    const refresh = () => {
+      if (new URLSearchParams(window.location.search).get("embed") === "1") {
+        setOpen(false);
+        return;
+      }
+      setOpen(claimProgressBannerVisible(peekClaimProgress()));
+    };
     refresh();
     window.addEventListener(CLAIM_PROGRESS_EVENT, refresh);
     window.addEventListener("storage", refresh);
