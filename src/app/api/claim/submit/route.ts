@@ -5,7 +5,8 @@ import { CLAIM_DOCUMENTS } from "@/lib/claim-documents";
 import { DUPLICATE_CLAIM_ERROR, findDuplicateClaim } from "@/lib/claim-duplicate";
 import { saveClaim, updateClaimFields } from "@/lib/claim-store";
 import { generateTrackingNumber } from "@/lib/claim-tracking";
-import { buildSignedPowerOfAttorneyAttachment } from "@/lib/build-signed-poa-html";
+import { buildSignedPowerOfAttorneyAttachment, type SignedPoaInput } from "@/lib/build-signed-poa-html";
+import { buildSignedPowerOfAttorneyPdf } from "@/lib/build-signed-poa-pdf";
 import { sendClaimEmails } from "@/lib/send-claim-email";
 import { parseClaimAttribution } from "@/lib/claim-attribution";
 import {
@@ -22,6 +23,12 @@ import { verifyBoardingPassClaim } from "@/lib/verify-boarding-pass";
 import { matchAppLocale } from "@/i18n/routing";
 
 const MAX_FILE_SIZE = MAX_BOARDING_PASS_SIZE;
+
+async function buildSignedPoaFiles(input: SignedPoaInput): Promise<{ html: string; pdf: string }> {
+  const html = buildSignedPowerOfAttorneyAttachment(input).content;
+  const pdf = Buffer.from(await buildSignedPowerOfAttorneyPdf(input)).toString("base64");
+  return { html, pdf };
+}
 
 const REQUIRED_DOCUMENT_IDS = CLAIM_DOCUMENTS.map((doc) => doc.id);
 
@@ -382,36 +389,40 @@ export async function POST(request: Request) {
       .sort((a, b) => (a.passengerIndex ?? 0) - (b.passengerIndex ?? 0));
     const primarySignature = poaSignatures.find((signature) => (signature.passengerIndex ?? 0) === 0) ?? poaSignatures[0];
     const signaturePngBase64 = primarySignature ? dataUrlToBase64(primarySignature.signatureDataUrl) : null;
-    const signedPoaHtmlBase64 = signaturePngBase64
-      ? buildSignedPowerOfAttorneyAttachment({
+    const primaryPoa = signaturePngBase64
+      ? await buildSignedPoaFiles({
           trackingNumber,
           signedName: signedNameRaw.trim(),
           flight,
           signingDate: primarySignature?.signedAt || flight.date,
           signatureBase64OrDataUrl: signaturePngBase64,
           locale,
-        }).content
+        })
       : null;
 
-    const odooAdditionalPassengers = additionalPassengers.map((passenger, index) => {
-      const signature = poaSignatures.find((item) => (item.passengerIndex ?? 0) === index + 1);
-      const passengerSignature = signature ? dataUrlToBase64(signature.signatureDataUrl) : null;
-      const passengerName = `${passenger.firstName} ${passenger.lastName}`.trim();
-      return {
-        ...passenger,
-        signaturePngBase64: passengerSignature,
-        signedPoaHtmlBase64: passengerSignature
-          ? buildSignedPowerOfAttorneyAttachment({
+    const odooAdditionalPassengers = await Promise.all(
+      additionalPassengers.map(async (passenger, index) => {
+        const signature = poaSignatures.find((item) => (item.passengerIndex ?? 0) === index + 1);
+        const passengerSignature = signature ? dataUrlToBase64(signature.signatureDataUrl) : null;
+        const passengerName = `${passenger.firstName} ${passenger.lastName}`.trim();
+        const passengerPoa = passengerSignature
+          ? await buildSignedPoaFiles({
               trackingNumber: `${trackingNumber}-pax${index + 2}`,
               signedName: passengerName,
               flight,
               signingDate: signature?.signedAt || flight.date,
               signatureBase64OrDataUrl: passengerSignature,
               locale,
-            }).content
-          : null,
-      };
-    });
+            })
+          : null;
+        return {
+          ...passenger,
+          signaturePngBase64: passengerSignature,
+          signedPoaHtmlBase64: passengerPoa?.html ?? null,
+          signedPoaPdfBase64: passengerPoa?.pdf ?? null,
+        };
+      }),
+    );
 
     const { lead: odooLead, ticket: odooTicket } = await syncClaimCaseToOdoo({
       trackingNumber,
@@ -430,7 +441,8 @@ export async function POST(request: Request) {
       formSessionId,
       resumeToken,
       signaturePngBase64,
-      signedPoaHtmlBase64,
+      signedPoaHtmlBase64: primaryPoa?.html ?? null,
+      signedPoaPdfBase64: primaryPoa?.pdf ?? null,
       boardingPass:
         boardingPassBuffer && boardingPassMime && boardingPassFileName
           ? {

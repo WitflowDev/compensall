@@ -891,6 +891,42 @@ export async function odooUpdateHelpdeskTicket(
   return readHelpdeskTicket(config, uid, ticketId);
 }
 
+export async function odooReadHelpdeskTicketRef(ticketId: number): Promise<string | null> {
+  const config = getOdooConfig();
+  if (!config) return null;
+  const uid = await authenticate(config);
+  const rows = await executeKw<Array<{ ticket_ref: string | false }>>(
+    config,
+    uid,
+    "helpdesk.ticket",
+    "read",
+    [[ticketId], ["ticket_ref"]],
+  );
+  const ref = rows[0]?.ticket_ref;
+  return typeof ref === "string" && ref.trim() ? ref.trim() : null;
+}
+
+/** Write the given fields only. Does not rebuild tags or the ticket identity. */
+export async function odooWriteHelpdeskTicketFields(
+  ticketId: number,
+  values: Record<string, unknown>,
+): Promise<void> {
+  const config = getOdooConfig();
+  if (!config) {
+    throw new Error("Odoo is not configured.");
+  }
+  const uid = await authenticate(config);
+  const companyId = await resolveAccessibleCompanyId(config, uid);
+  await executeKw<boolean>(
+    config,
+    uid,
+    "helpdesk.ticket",
+    "write",
+    [[ticketId], values],
+    await companyKwargs(config, uid, companyId),
+  );
+}
+
 export type OdooAttachmentInput = {
   name: string;
   mimetype: string;

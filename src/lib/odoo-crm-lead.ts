@@ -20,6 +20,7 @@ import { lookupAirlineByCarrierCode } from "@/lib/lookup-airline";
 import { formatRouteLabel, lookupAirportByIata, normalizeIata } from "@/lib/lookup-airport";
 import { toDateInputValue } from "@/lib/resolve-boarding-pass-references";
 import { isClaimResumeToken } from "@/lib/claim-draft-token";
+import { poaPdfFileName } from "@/lib/build-signed-poa-pdf";
 import {
   getOdooConfig,
   isOdooConfigured,
@@ -27,6 +28,8 @@ import {
   odooAttachFilesToHelpdeskTicket,
   odooCreateCrmLead,
   odooCreateHelpdeskTicket,
+  odooReadHelpdeskTicketRef,
+  odooWriteHelpdeskTicketFields,
   odooFindActiveCrmLeadsForArchive,
   odooFindHelpdeskTicketByTrackingNumber,
   odooFindLeadBySessionId,
@@ -63,6 +66,8 @@ export type OdooClaimLeadInput = {
   signaturePngBase64?: string | null;
   /** Signed PoA HTML as UTF-8 base64. */
   signedPoaHtmlBase64?: string | null;
+  /** Signed PoA PDF as raw base64. Replaces the old Odoo report for this passenger. */
+  signedPoaPdfBase64?: string | null;
   boardingPass?: {
     fileName: string;
     mimeType: string;
@@ -86,6 +91,7 @@ export type OdooClaimLeadInput = {
     ClaimPassenger & {
       signaturePngBase64?: string | null;
       signedPoaHtmlBase64?: string | null;
+      signedPoaPdfBase64?: string | null;
     }
   > | null;
 };
@@ -414,7 +420,7 @@ function buildHelpdeskTicketValues(input: OdooClaimLeadInput): Record<string, un
     values.x_studio_signature = signature;
     values.x_studio_signature_filename = `signature-${input.trackingNumber}.png`;
   }
-  if (input.signedPoaHtmlBase64?.trim()) {
+  if (input.signedPoaHtmlBase64?.trim() && !input.signedPoaPdfBase64?.trim()) {
     values.x_studio_poa_report = input.signedPoaHtmlBase64.trim();
     values.x_studio_poa_report_filename = `Power-of-Attorney-${input.trackingNumber}.html`;
   }
@@ -434,7 +440,7 @@ function buildHelpdeskTicketValues(input: OdooClaimLeadInput): Record<string, un
       values[`x_studio_signature_${n}`] = passengerSignature;
     }
     const passengerPoa = passenger.signedPoaHtmlBase64?.trim();
-    if (passengerPoa) {
+    if (passengerPoa && !passenger.signedPoaPdfBase64?.trim()) {
       values[`x_studio_poa_report_${n}`] = passengerPoa;
       values[`x_studio_poa_report_${n}_filename`] = `Power-of-Attorney-${input.trackingNumber}-pax${n}.html`;
     }
@@ -721,7 +727,46 @@ async function syncHelpdeskTicket(
     console.error("Odoo Helpdesk ticket attachments failed:", error);
   }
 
+  try {
+    await storeSignedPoaPdfs(ticket.id, input);
+  } catch (error) {
+    console.error("Odoo POA PDF store failed:", error);
+  }
+
   return ticket;
+}
+
+/** The airline message includes POA PDFs whose names contain "pax". Passenger 1 has to use that name too. */
+async function storeSignedPoaPdfs(ticketId: number, input: OdooClaimLeadInput): Promise<void> {
+  const passengers = [
+    { number: 1, pdf: input.signedPoaPdfBase64 },
+    ...(input.additionalPassengers ?? []).map((passenger, index) => ({
+      number: index + 2,
+      pdf: passenger.signedPoaPdfBase64,
+    })),
+  ].filter((passenger): passenger is { number: number; pdf: string } => Boolean(passenger.pdf?.trim()));
+
+  if (passengers.length === 0) return;
+
+  const ticketRef = (await odooReadHelpdeskTicketRef(ticketId)) || String(ticketId);
+  const values: Record<string, string> = {};
+  const files: OdooAttachmentInput[] = [];
+
+  for (const passenger of passengers) {
+    const pdf = passenger.pdf.trim();
+    const paxName = poaPdfFileName(ticketRef, passenger.number);
+    if (passenger.number === 1) {
+      values.x_studio_poa_report = pdf;
+      values.x_studio_poa_report_filename = paxName;
+    } else {
+      values[`x_studio_poa_report_${passenger.number}`] = pdf;
+      values[`x_studio_poa_report_${passenger.number}_filename`] = paxName;
+    }
+    files.push({ name: paxName, mimetype: "application/pdf", datas: pdf });
+  }
+
+  await odooWriteHelpdeskTicketFields(ticketId, values);
+  await odooAttachFilesToHelpdeskTicket(ticketId, files);
 }
 
 export async function syncPartialClaimToOdoo(
