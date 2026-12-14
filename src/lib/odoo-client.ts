@@ -515,6 +515,27 @@ export async function odooFindLeadBySessionId(sessionId: string): Promise<number
   return matches[0] ?? null;
 }
 
+/** Active CRM lead whose description contains this exact marker. */
+export async function odooFindActiveLeadByMarker(marker: string): Promise<number | null> {
+  const config = getOdooConfig();
+  const needle = marker.trim();
+  if (!config || !needle) {
+    return null;
+  }
+
+  const uid = await authenticate(config);
+  const matches = await executeKw<number[]>(
+    config,
+    uid,
+    "crm.lead",
+    "search",
+    [[["active", "=", true], ["description", "ilike", needle]]],
+    { limit: 1, order: "id desc" },
+  );
+
+  return matches[0] ?? null;
+}
+
 export type OdooCrmLeadArchiveCandidate = {
   id: number;
   name: string;

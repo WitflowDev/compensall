@@ -9,6 +9,7 @@ import DeferredCookieBanner from "@/components/DeferredCookieBanner";
 import EarlyDocumentScripts from "@/components/EarlyDocumentScripts";
 import GoogleTagManager from "@/components/GoogleTagManager";
 import WebViewGuard from "@/components/WebViewGuard";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import JsonLd from "@/components/seo/JsonLd";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/structured-data";
@@ -75,6 +76,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             <DeferredAnchorScroll />
             <DeferredCookieBanner />
             <ClaimProgressBanner />
+            <WhatsAppButton />
             {children}
           </div>
         </NextIntlClientProvider>

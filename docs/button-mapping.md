@@ -81,7 +81,8 @@ data-gtm="nav_about"
 | Nav links | `footer_nav_know_your_rights`, `footer_nav_airlines`, `footer_nav_about`, `footer_nav_blog`, `footer_nav_faq` |
 | Email / phone | `footer_contact_email`, `footer_contact_phone` |
 | Legal | `footer_legal_privacy`, `footer_legal_terms`, `footer_legal_cookies`, `footer_legal_prices`, `footer_legal_no_win_no_fee` |
-| Social | `footer_social_linkedin`, `footer_social_instagram`, `footer_social_facebook`, `footer_social_tiktok` |
+| Social | `footer_social_linkedin`, `footer_social_instagram`, `footer_social_facebook`, `footer_social_tiktok`, `footer_social_whatsapp` |
+| WhatsApp | `whatsapp_chat` (ícone flutuante, mesmo destino) |
 | Newsletter | `footer_newsletter_subscribe`, `footer_newsletter_privacy` |
 
 ---

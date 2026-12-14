@@ -22,6 +22,15 @@ import { toDateInputValue } from "@/lib/resolve-boarding-pass-references";
 import { isClaimResumeToken } from "@/lib/claim-draft-token";
 import { poaPdfFileName } from "@/lib/build-signed-poa-pdf";
 import {
+  WHATSAPP_LEAD_CAMPAIGN,
+  WHATSAPP_LEAD_MEDIUM,
+  WHATSAPP_LEAD_SOURCE,
+  WHATSAPP_LEAD_TAG,
+  buildWhatsAppLeadDescription,
+  whatsAppLeadRef,
+  type WhatsAppLeadInput,
+} from "@/lib/whatsapp-lead";
+import {
   getOdooConfig,
   isOdooConfigured,
   odooArchiveCrmLeads,
@@ -32,6 +41,7 @@ import {
   odooWriteHelpdeskTicketFields,
   odooFindActiveCrmLeadsForArchive,
   odooFindHelpdeskTicketByTrackingNumber,
+  odooFindActiveLeadByMarker,
   odooFindLeadBySessionId,
   odooFindOrCreatePartner,
   odooFindCurrencyIdByCode,
@@ -908,4 +918,45 @@ export async function safeSyncPartialClaimToOdoo(
     console.error("Odoo partial CRM lead sync failed:", error);
     return null;
   }
+}
+
+const WHATSAPP_LEAD_UTM = {
+  utmSourceName: WHATSAPP_LEAD_SOURCE,
+  utmMediumName: WHATSAPP_LEAD_MEDIUM,
+  utmCampaignName: WHATSAPP_LEAD_CAMPAIGN,
+} as const;
+
+/** CRM lead for a WhatsApp eligibility check. Same model as the website lead, different origin. */
+export async function syncWhatsAppLeadToOdoo(
+  input: WhatsAppLeadInput,
+): Promise<{ lead: OdooCrmLeadSummary; created: boolean } | null> {
+  if (!isOdooConfigured()) {
+    return null;
+  }
+
+  const values: Record<string, unknown> = {
+    name: `Compensall WhatsApp — ${input.flightNumber} — ${input.name}`,
+    contact_name: input.name,
+    phone: input.phone,
+    description: buildWhatsAppLeadDescription(input),
+  };
+  if (input.email) {
+    values.email_from = input.email;
+  }
+
+  const tags = claimTagNames(input.locale, [WHATSAPP_LEAD_TAG]);
+  const existingLeadId = await odooFindActiveLeadByMarker(whatsAppLeadRef(input));
+  if (existingLeadId) {
+    const lead = await odooUpdateCrmLead(existingLeadId, values, {
+      ...WHATSAPP_LEAD_UTM,
+      extraTagNames: tags,
+    });
+    return { lead, created: false };
+  }
+
+  const lead = await odooCreateCrmLead(values, {
+    ...WHATSAPP_LEAD_UTM,
+    extraTagNames: tags,
+  });
+  return { lead, created: true };
 }
