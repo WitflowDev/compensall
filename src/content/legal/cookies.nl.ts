@@ -64,7 +64,7 @@ export const cookiesNl: LegalDocument = {
           content: [
             {
               type: "text",
-              text: "Sommige cookies kunnen worden geplaatst door infrastructuur- of dienstverleners die ons helpen de website te hosten en te exploiteren, zoals aanbieders van hosting, beveiliging en prestaties. Als u analysecookies accepteert, gebruiken wij Google Tag Manager en bijbehorende meet-tags van Google (Google Ireland Limited / Google LLC), waaronder zo nodig Google Analytics, om te begrijpen hoe bezoekers de site gebruiken. Google kan cookies zoals _ga en _ga_* plaatsen en gebruiksgegevens verwerken volgens zijn beleid. Analysecookies worden pas geplaatst nadat u „Alles accepteren” hebt gekozen.",
+              text: "Sommige cookies kunnen worden geplaatst door infrastructuur- of dienstverleners die ons helpen de website te hosten en te exploiteren, zoals aanbieders van hosting, beveiliging en prestaties. Als u analysecookies accepteert, gebruiken wij Google Tag Manager en bijbehorende meet-tags van Google (Google Ireland Limited / Google LLC), waaronder zo nodig Google Analytics, om te begrijpen hoe bezoekers de site gebruiken. Google kan cookies zoals _ga en _ga_* plaatsen en gebruiksgegevens verwerken volgens zijn beleid. We laden ook een OpenAI-meetpixel om te zien welke ChatGPT-advertenties tot een ingediende claim leiden. Analysecookies worden pas geplaatst nadat u „Alles accepteren” hebt gekozen.",
             },
           ],
         },

@@ -64,7 +64,7 @@ export const cookiesHu: LegalDocument = {
           content: [
             {
               type: "text",
-              text: "Egyes cookie-kat az infrastruktúra- vagy szolgáltatók állítanak be, akik a tárhelyben, a biztonságban és a teljesítményben segítenek. Ha elfogadod az elemző cookie-kat, a Google Tag Managert és a kapcsolódó Google-mérési címkéket használjuk (Google Ireland Limited / Google LLC), ideértve a Google Analyticset, hogy lássuk, hogyan használják a látogatók az oldalt. A Google olyan cookie-kat állíthat be, mint a _ga és a _ga_*, és a használati adatokat a saját szabályzatai szerint kezeli. Elemző cookie-t csak akkor helyezünk el, ha az «Összes elfogadása» gombot választod.",
+              text: "Egyes cookie-kat az infrastruktúra- vagy szolgáltatók állítanak be, akik a tárhelyben, a biztonságban és a teljesítményben segítenek. Ha elfogadod az elemző cookie-kat, a Google Tag Managert és a kapcsolódó Google-mérési címkéket használjuk (Google Ireland Limited / Google LLC), ideértve a Google Analyticset, hogy lássuk, hogyan használják a látogatók az oldalt. A Google olyan cookie-kat állíthat be, mint a _ga és a _ga_*, és a használati adatokat a saját szabályzatai szerint kezeli. Emellett egy OpenAI mérőpixelt is betöltünk, hogy lássuk, mely ChatGPT-hirdetések vezetnek beküldött igényléshez. Elemző cookie-t csak akkor helyezünk el, ha az «Összes elfogadása» gombot választod.",
             },
           ],
         },

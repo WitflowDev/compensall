@@ -64,7 +64,7 @@ export const cookiesRo: LegalDocument = {
           content: [
             {
               type: "text",
-              text: "Unele cookie-uri pot fi setate de furnizori de infrastructură sau de servicii care ne ajută să găzduim și să operăm site-ul, cum ar fi hosting, securitate și performanță. Când accepți cookie-urile analitice, folosim Google Tag Manager și etichetele de măsurare Google aferente (Google Ireland Limited / Google LLC), care pot include Google Analytics, ca să înțelegem cum folosesc vizitatorii site-ul. Google poate seta cookie-uri precum _ga și _ga_* și poate trata date de utilizare conform politicilor sale. Cookie-urile analitice sunt plasate doar dacă alegi «Accept toate».",
+              text: "Unele cookie-uri pot fi setate de furnizori de infrastructură sau de servicii care ne ajută să găzduim și să operăm site-ul, cum ar fi hosting, securitate și performanță. Când accepți cookie-urile analitice, folosim Google Tag Manager și etichetele de măsurare Google aferente (Google Ireland Limited / Google LLC), care pot include Google Analytics, ca să înțelegem cum folosesc vizitatorii site-ul. Google poate seta cookie-uri precum _ga și _ga_* și poate trata date de utilizare conform politicilor sale. Încărcăm și un pixel de măsurare OpenAI ca să vedem care anunțuri ChatGPT duc la o cerere trimisă. Cookie-urile analitice sunt plasate doar dacă alegi «Accept toate».",
             },
           ],
         },

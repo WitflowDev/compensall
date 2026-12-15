@@ -64,7 +64,7 @@ export const cookiesDe: LegalDocument = {
           content: [
             {
               type: "text",
-              text: "Einige Cookies können von Infrastruktur- oder Dienstleistern gesetzt werden, die uns beim Hosting und Betrieb der Website helfen, etwa Anbieter für Hosting, Sicherheit und Performance. Wenn Sie Analyse-Cookies akzeptieren, nutzen wir Google Tag Manager und zugehörige Mess-Tags von Google (Google Ireland Limited / Google LLC), darunter gegebenenfalls Google Analytics, um zu verstehen, wie Besucher die Seite nutzen. Google kann Cookies wie _ga und _ga_* setzen und Nutzungsdaten nach seinen Richtlinien verarbeiten. Analyse-Cookies werden erst gesetzt, nachdem Sie „Alle akzeptieren“ gewählt haben.",
+              text: "Einige Cookies können von Infrastruktur- oder Dienstleistern gesetzt werden, die uns beim Hosting und Betrieb der Website helfen, etwa Anbieter für Hosting, Sicherheit und Performance. Wenn Sie Analyse-Cookies akzeptieren, nutzen wir Google Tag Manager und zugehörige Mess-Tags von Google (Google Ireland Limited / Google LLC), darunter gegebenenfalls Google Analytics, um zu verstehen, wie Besucher die Seite nutzen. Google kann Cookies wie _ga und _ga_* setzen und Nutzungsdaten nach seinen Richtlinien verarbeiten. Außerdem laden wir ein OpenAI-Messpixel, um zu sehen, welche ChatGPT-Anzeigen zu einem eingereichten Antrag führen. Analyse-Cookies werden erst gesetzt, nachdem Sie „Alle akzeptieren“ gewählt haben.",
             },
           ],
         },

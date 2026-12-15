@@ -64,7 +64,7 @@ export const cookiesSq: LegalDocument = {
           content: [
             {
               type: "text",
-              text: "Disa cookies mund t’i vendosin ofruesit e infrastrukturës ose shërbimeve që na ndihmojnë të presim dhe të operojmë faqen, si hosting, siguri dhe performancë. Kur pranon cookies analitike, përdorim Google Tag Manager dhe etiketat e matjes të Google (Google Ireland Limited / Google LLC), që mund të përfshijnë Google Analytics, për të kuptuar si e përdorin vizitorët faqen. Google mund të vendosë cookies si _ga dhe _ga_* dhe t’i përpunojë të dhënat sipas politikave të veta. Cookies analitike vendosen vetëm pasi zgjedh «Pranoji të gjitha».",
+              text: "Disa cookies mund t’i vendosin ofruesit e infrastrukturës ose shërbimeve që na ndihmojnë të presim dhe të operojmë faqen, si hosting, siguri dhe performancë. Kur pranon cookies analitike, përdorim Google Tag Manager dhe etiketat e matjes të Google (Google Ireland Limited / Google LLC), që mund të përfshijnë Google Analytics, për të kuptuar si e përdorin vizitorët faqen. Google mund të vendosë cookies si _ga dhe _ga_* dhe t’i përpunojë të dhënat sipas politikave të veta. Ngarkojmë edhe një pixel matës të OpenAI për të parë cilat reklama në ChatGPT çojnë te një kërkesë e dërguar. Cookies analitike vendosen vetëm pasi zgjedh «Pranoji të gjitha».",
             },
           ],
         },

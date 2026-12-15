@@ -9,6 +9,7 @@ import {
   takeEnhancedConversionUserData,
 } from "@/lib/enhanced-conversion";
 import { gtmClaimCta, gtmId, trackClaimSubmitted } from "@/lib/gtm";
+import { trackOpenAiRegistrationCompleted } from "@/lib/openai-ads";
 
 type ClaimThankYouPageProps = {
   trackingNumber: string;
@@ -51,6 +52,7 @@ export default function ClaimThankYouPage({
       flightNumber,
       userData,
     });
+    trackOpenAiRegistrationCompleted();
 
     return () => removeEnhancedConversionFields();
   }, [entryMode, flightNumber, locale, trackingNumber]);

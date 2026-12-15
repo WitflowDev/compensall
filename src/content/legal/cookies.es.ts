@@ -64,7 +64,7 @@ export const cookiesEs: LegalDocument = {
           content: [
             {
               type: "text",
-              text: "Algunas cookies las pueden establecer proveedores de infraestructura o de servicios que nos ayudan a alojar y operar el sitio, como hosting, seguridad y rendimiento. Cuando aceptas las cookies analíticas, usamos Google Tag Manager y las etiquetas de medición de Google relacionadas (Google Ireland Limited / Google LLC), que pueden incluir Google Analytics, para entender cómo usan el sitio los visitantes. Google puede establecer cookies como _ga y _ga_* y tratar datos de uso según sus políticas. Las cookies analíticas solo se colocan si eliges «Aceptar todas».",
+              text: "Algunas cookies las pueden establecer proveedores de infraestructura o de servicios que nos ayudan a alojar y operar el sitio, como hosting, seguridad y rendimiento. Cuando aceptas las cookies analíticas, usamos Google Tag Manager y las etiquetas de medición de Google relacionadas (Google Ireland Limited / Google LLC), que pueden incluir Google Analytics, para entender cómo usan el sitio los visitantes. Google puede establecer cookies como _ga y _ga_* y tratar datos de uso según sus políticas. También cargamos un píxel de medición de OpenAI para ver qué anuncios de ChatGPT llevan a una solicitud enviada. Las cookies analíticas solo se colocan si eliges «Aceptar todas».",
             },
           ],
         },
