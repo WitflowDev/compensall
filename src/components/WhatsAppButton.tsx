@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { parseAppLocale } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 import { gtmId } from "@/lib/gtm";
 import { whatsAppHref } from "@/lib/whatsapp";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 export default function WhatsAppButton() {
   const t = useTranslations("common");
-  const locale = parseAppLocale(useLocale());
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -20,7 +18,7 @@ export default function WhatsAppButton() {
 
   return (
     <a
-      href={whatsAppHref(locale, t("whatsAppGreeting"))}
+      href={whatsAppHref(t("whatsAppGreeting"))}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t("whatsAppLabel")}

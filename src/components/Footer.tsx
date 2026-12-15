@@ -1,8 +1,8 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { Link, parseAppLocale } from "@/i18n/routing";
+import { Link } from "@/i18n/routing";
 import { gtmId } from "@/lib/gtm";
 import { whatsAppHref } from "@/lib/whatsapp";
 
@@ -111,7 +111,6 @@ function LegalLinks({ className = "", columns = false }: { className?: string; c
 function SocialLinks({ className = "", align = "center" }: { className?: string; align?: "center" | "start" }) {
   const tFooter = useTranslations("footer");
   const tCommon = useTranslations("common");
-  const locale = parseAppLocale(useLocale());
 
   return (
     <div
@@ -131,7 +130,7 @@ function SocialLinks({ className = "", align = "center" }: { className?: string;
         </a>
       ))}
       <a
-        href={whatsAppHref(locale, tCommon("whatsAppGreeting"))}
+        href={whatsAppHref(tCommon("whatsAppGreeting"))}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={tCommon("whatsAppLabel")}
