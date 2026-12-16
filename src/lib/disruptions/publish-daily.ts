@@ -15,6 +15,7 @@ import {
   type DisruptionDraftInput,
   type ExistingDisruption,
 } from "@/lib/disruptions/guards";
+import { sendDisruptionPressRelease } from "@/lib/disruptions/press-release";
 
 const DIGEST_MODEL = resolveGeminiModel(process.env.GEMINI_DISRUPTION_MODEL, "gemini-3.5-flash");
 const DIGEST_MODEL_FALLBACK = "gemini-3.6-flash";
@@ -42,6 +43,7 @@ export type DisruptionPublishResult =
       slug: string;
       translatedLocales: string[];
       failedLocales: string[];
+      pressReleaseEmailed: boolean;
     };
 
 /**
@@ -109,12 +111,14 @@ export async function publishDailyDisruptionDigest(
 
   try {
     const saved = await upsertCmsBlogPost(buildPayload(decision.article, now));
-    console.info("[disruption-digest] published", decision.article.slug);
+    const pressReleaseEmailed = await sendDisruptionPressRelease(decision.article);
+    console.info("[disruption-digest] published", decision.article.slug, { pressReleaseEmailed });
     return {
       status: "published",
       slug: decision.article.slug,
       translatedLocales: saved.translatedLocales,
       failedLocales: saved.failedLocales,
+      pressReleaseEmailed,
     };
   } catch (error) {
     console.error("[disruption-digest] publish failed:", errorMessage(error));
