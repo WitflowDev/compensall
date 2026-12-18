@@ -25,6 +25,8 @@
     "floatingAllCountries": "Todos os países",
     "whatsAppLabel": "Falar no WhatsApp",
     "whatsAppGreeting": "Olá. Quero saber se tenho direito a indenização pelo meu voo.",
+    "europeCancellations": "{count} partidas canceladas na Europa nas últimas 2 horas.",
+    "europeCancellationsDismiss": "Fechar aviso de voos",
     "claimReminderBadge": "Lembrete",
     "claimReminderBody": "Olá de novo. Sua reclamação está quase concluída. Só precisamos de mais alguns dados.",
     "claimReminderContinue": "Continuar",

@@ -25,6 +25,8 @@
     "floatingAllCountries": "Alle Länder",
     "whatsAppLabel": "Per WhatsApp schreiben",
     "whatsAppGreeting": "Guten Tag. Ich möchte prüfen, ob mir eine Entschädigung für meinen Flug zusteht.",
+    "europeCancellations": "{count} Abflüge in Europa in den letzten 2 Stunden gestrichen.",
+    "europeCancellationsDismiss": "Hinweis schließen",
     "claimReminderBadge": "Erinnerung",
     "claimReminderBody": "Willkommen zurück. Ihr Antrag ist fast fertig. Wir brauchen nur noch ein paar Angaben.",
     "claimReminderContinue": "Weiter",

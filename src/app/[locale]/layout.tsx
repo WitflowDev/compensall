@@ -9,6 +9,7 @@ import DeferredCookieBanner from "@/components/DeferredCookieBanner";
 import EarlyDocumentScripts from "@/components/EarlyDocumentScripts";
 import GoogleTagManager from "@/components/GoogleTagManager";
 import OpenAIPixel from "@/components/OpenAIPixel";
+import EuropeCancellationsNotice from "@/components/EuropeCancellationsNotice";
 import WebViewGuard from "@/components/WebViewGuard";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import JsonLd from "@/components/seo/JsonLd";
@@ -75,6 +76,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             <AttributionCapture />
             <GoogleTagManager />
             <OpenAIPixel />
+            <EuropeCancellationsNotice />
             <DeferredAnchorScroll />
             <DeferredCookieBanner />
             <ClaimProgressBanner />

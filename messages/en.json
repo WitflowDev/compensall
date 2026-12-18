@@ -25,6 +25,8 @@
     "floatingAllCountries": "All countries",
     "whatsAppLabel": "Chat on WhatsApp",
     "whatsAppGreeting": "Hello. I would like to check compensation for my flight.",
+    "europeCancellations": "{count} departures cancelled in Europe in the last 2 hours.",
+    "europeCancellationsDismiss": "Dismiss flight notice",
     "claimReminderBadge": "Reminder",
     "claimReminderBody": "Welcome back. Your claim is almost finished. We just need a few more details.",
     "claimReminderContinue": "Continue",

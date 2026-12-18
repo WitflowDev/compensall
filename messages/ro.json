@@ -25,6 +25,8 @@
     "floatingAllCountries": "Toate țările",
     "whatsAppLabel": "Scrie pe WhatsApp",
     "whatsAppGreeting": "Bună ziua. Aș dori să verific dacă am dreptul la compensație pentru zborul meu.",
+    "europeCancellations": "{count} plecări anulate în Europa în ultimele 2 ore.",
+    "europeCancellationsDismiss": "Închide notificarea",
     "claimReminderBadge": "Memento",
     "claimReminderBody": "Bun venit înapoi. Cererea ta este aproape gata. Mai avem nevoie doar de câteva date.",
     "claimReminderContinue": "Continuă",

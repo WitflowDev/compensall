@@ -25,6 +25,8 @@
     "floatingAllCountries": "Alle landen",
     "whatsAppLabel": "Chatten via WhatsApp",
     "whatsAppGreeting": "Hallo. Ik wil graag weten of ik recht heb op compensatie voor mijn vlucht.",
+    "europeCancellations": "{count} vertrekken geannuleerd in Europa in de afgelopen 2 uur.",
+    "europeCancellationsDismiss": "Melding sluiten",
     "claimReminderBadge": "Herinnering",
     "claimReminderBody": "Welkom terug. Uw claim is bijna af. We hebben alleen nog een paar gegevens nodig.",
     "claimReminderContinue": "Doorgaan",

@@ -25,6 +25,8 @@
     "floatingAllCountries": "Të gjitha vendet",
     "whatsAppLabel": "Bisedo në WhatsApp",
     "whatsAppGreeting": "Përshëndetje. Dua të shoh nëse kam të drejtë për kompensim për fluturimin tim.",
+    "europeCancellations": "{count} nisje të anuluara në Evropë në 2 orët e fundit.",
+    "europeCancellationsDismiss": "Mbyll njoftimin",
     "claimReminderBadge": "Kujtesë",
     "claimReminderBody": "Mirë se u ktheve. Kërkesa jote është pothuajse gati. Na duhen vetëm edhe disa të dhëna.",
     "claimReminderContinue": "Vazhdo",
