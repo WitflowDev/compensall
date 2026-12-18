@@ -882,6 +882,52 @@ export async function odooCreateHelpdeskTicket(
   return readHelpdeskTicket(config, uid, ticketId);
 }
 
+export async function odooFindHelpdeskStageId(name: string, teamId: number): Promise<number | undefined> {
+  const config = getOdooConfig();
+  const label = name.trim();
+  if (!config || !label) return undefined;
+
+  const uid = await authenticate(config);
+  const rows = await executeKw<Array<{ id: number; team_ids: number[] }>>(
+    config,
+    uid,
+    "helpdesk.stage",
+    "search_read",
+    [[["name", "=", label]]],
+    { fields: ["id", "team_ids"], limit: 20 },
+  );
+  const forTeam = rows.find((row) => !row.team_ids?.length || row.team_ids.includes(teamId));
+  return forTeam?.id ?? rows[0]?.id;
+}
+
+export async function odooRemoveHelpdeskTagByName(ticketId: number, tagName: string): Promise<void> {
+  const config = getOdooConfig();
+  const label = tagName.trim();
+  if (!config || !label) return;
+
+  const uid = await authenticate(config);
+  const tags = await executeKw<Array<{ id: number }>>(
+    config,
+    uid,
+    "helpdesk.tag",
+    "search_read",
+    [[["name", "=", label]]],
+    { fields: ["id"], limit: 1 },
+  );
+  const tagId = tags[0]?.id;
+  if (!tagId) return;
+
+  const companyId = await resolveAccessibleCompanyId(config, uid);
+  await executeKw<boolean>(
+    config,
+    uid,
+    "helpdesk.ticket",
+    "write",
+    [[ticketId], { tag_ids: [[3, tagId]] }],
+    await companyKwargs(config, uid, companyId),
+  );
+}
+
 export async function odooUpdateHelpdeskTicket(
   ticketId: number,
   values: Record<string, unknown>,

@@ -38,6 +38,8 @@ import {
   odooAttachFilesToHelpdeskTicket,
   odooCreateCrmLead,
   odooCreateHelpdeskTicket,
+  odooFindHelpdeskStageId,
+  odooRemoveHelpdeskTagByName,
   odooReadHelpdeskTicketRef,
   odooWriteHelpdeskTicketFields,
   odooFindActiveCrmLeadsForArchive,
@@ -1018,7 +1020,16 @@ export async function createWhatsAppFlowTicket(input: {
   if (flightDate) values.x_studio_flight_date = flightDate;
   if (airline) values.x_studio_airline = airline;
 
-  return odooCreateHelpdeskTicket(values, {
+  const stageId = await odooFindHelpdeskStageId("New", Number.isFinite(teamId) ? teamId : 2);
+  if (stageId) values.stage_id = stageId;
+
+  const ticket = await odooCreateHelpdeskTicket(values, {
     extraTagNames: [WHATSAPP_LEAD_TAG, config?.submittedTagName],
   });
+  try {
+    await odooRemoveHelpdeskTagByName(ticket.id, "email órfão");
+  } catch (error) {
+    console.error("Could not remove the orphan-email tag:", error instanceof Error ? error.message : error);
+  }
+  return ticket;
 }

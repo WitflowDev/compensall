@@ -193,11 +193,31 @@ function flowAnswers(raw: string | undefined): { name: string; email: string; fl
     record = {};
   }
 
+  const answers = { name: "", email: "", flightNumber: "", flightDate: "" };
+  for (const [key, value] of Object.entries(record)) {
+    if (typeof value !== "string" || !value.trim() || key === "flow_token") continue;
+    const label = key.toLowerCase();
+    const text = value.trim();
+    if (!answers.email && (label.includes("email") || label.includes("e-mail") || text.includes("@"))) {
+      answers.email = text;
+    } else if (!answers.flightDate && (label.includes("date") || label.includes("data") || /^\d{4}-\d{2}-\d{2}/.test(text))) {
+      answers.flightDate = text;
+    } else if (!answers.flightNumber && (label.includes("flight") || label.includes("voo") || /^[A-Za-z]{1,3}\s?\d{1,4}[A-Za-z]?$/.test(text))) {
+      answers.flightNumber = text;
+    } else if (!answers.name && (label.includes("name") || label.includes("nome"))) {
+      answers.name = text;
+    }
+  }
+
+  if (!answers.name || !answers.flightNumber) {
+    console.info("[whatsapp-flow] form keys", Object.keys(record));
+  }
+
   return {
-    name: pickField(record, ["Name", "full_name", "fullName", "nome"]),
-    email: pickField(record, ["Email", "email", "e-mail"]),
-    flightNumber: pickField(record, ["Flight_Number", "FlightNumber", "flight_number", "flight", "Voo"]),
-    flightDate: pickField(record, ["Flight_Date", "FlightDate", "flight_date", "Date", "Data"]),
+    name: pickField(record, ["Name", "full_name", "fullName", "nome"]) || answers.name,
+    email: pickField(record, ["Email", "email", "e-mail"]) || answers.email,
+    flightNumber: pickField(record, ["Flight_Number", "FlightNumber", "flight_number", "flight", "Voo"]) || answers.flightNumber,
+    flightDate: pickField(record, ["Flight_Date", "FlightDate", "flight_date", "Date", "Data"]) || answers.flightDate,
   };
 }
 
