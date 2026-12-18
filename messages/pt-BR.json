@@ -76,7 +76,7 @@
     "termsOfService": "Termos de Serviço",
     "cookies": "Cookies",
     "prices": "Preços",
-    "noWinNoFee": "No win, no fee.",
+    "noWinNoFee": "Só cobramos se você receber.",
     "socialLinkedIn": "LinkedIn",
     "socialInstagram": "Instagram",
     "socialFacebook": "Facebook",
@@ -90,14 +90,14 @@
   },
   "home": {
     "metadata": {
-      "title": "Voo atrasado mais de 4 horas? A Compensall segue o pedido para tribunal",
-      "description": "A Compensall aceita atrasos de mais de 4 horas no Brasil. Esse pedido segue direto para tribunal. No win, no fee."
+      "title": "Verifique se você tem direito a indenização",
+      "description": "A Compensall aceita atrasos de mais de 4 horas no Brasil. Levamos seu caso à Justiça. Só cobramos se você receber."
     },
     "hero": {
       "trustpilotAlt": "Excelente Trustpilot 4,8 em 5",
       "title": "Seu voo atrasou mais de 4 horas?",
-      "titleLine2": "Seguimos o pedido para tribunal",
-      "subtitle": "A Compensall aceita este caso. Atrasos de menos de 4 horas não entram.",
+      "titleLine2": "Levamos seu caso à Justiça",
+      "subtitle": "Analisamos se seu problema pode dar direito a uma indenização e levamos seu caso à Justiça.",
       "fastRiskFree": "Rápido e sem risco",
       "noHiddenFees": "Sem taxas ocultas",
       "talkToUs": "Fale conosco",
@@ -106,7 +106,7 @@
       "dataProtected": "Os seus dados estão sempre protegidos"
     },
     "trustBar": {
-      "noWinNoFee": "No win, no fee.",
+      "noWinNoFee": "Só cobramos se você receber.",
       "onlyIfSuccessful": "Só paga se ganharmos",
       "gdprFirst": "Seus dados protegidos",
       "privacyByDesign": "LGPD e RGPD",
@@ -173,7 +173,7 @@
       "ukHeading": "Preterição de embarque",
       "ecHeading": "Assistência material",
       "tierAlt": "Escalão de indenização de {amount}",
-      "tableIntro": "A Compensall aceita o atraso de mais de 4 horas. Esse pedido segue direto para tribunal.",
+      "tableIntro": "No Brasil, pela Resolução ANAC nº 400, o atraso precisa ser de mais de 4 horas, em companhia aérea registrada no Brasil. Pela lei europeia, são mais de 3 horas.",
       "tableDistance": "Distância do voo",
       "tableUk": "Reino Unido",
       "tableEu": "UE",
@@ -190,11 +190,11 @@
         },
         "disruption": {
           "title": "Atraso de mais de 4 horas",
-          "body": "É este o caso que a Compensall aceita. O pedido segue direto para tribunal."
+          "body": "Podemos levar seu caso à Justiça."
         },
         "airline": {
-          "title": "Direto para tribunal",
-          "body": "Esse atraso não fica na assistência do aeroporto. O pedido segue direto para tribunal."
+          "title": "Brasil e Europa",
+          "body": "Em alguns casos, você pode ter direito às duas indenizações."
         },
         "notice": {
           "title": "Aviso de 14 dias",
@@ -233,7 +233,7 @@
         "title": "Este é o caso que aceitamos",
         "amount": "R$ 9.000",
         "amountLabel": "em média, por caso",
-        "body": "O atraso passou de 4 horas. O pedido segue direto para tribunal. A empresa deve oferecer reacomodação, reembolso integral ou outro transporte.",
+        "body": "Levamos seu caso à Justiça. A empresa deve oferecer reacomodação, reembolso integral ou outro transporte.",
         "note": "A alimentação a partir de 2 horas e a preterição ficam nas páginas de direitos."
       }
     }
@@ -253,7 +253,7 @@
       "expired": "Este link expirou ou já foi usado. Pode começar um pedido novo abaixo."
     },
     "step1": {
-      "rightsContext": "Aceitamos atrasos de mais de 4 horas. O pedido segue direto para tribunal. No win, no fee.",
+      "rightsContext": "Verifique se você tem direito a indenização. Levamos seu caso à Justiça.",
       "readingBoardingPass": "A ler o seu cartão de embarque…",
       "extractingDetails": "{assistantName} está extraindo os dados do seu voo",
       "uploadTitle": "Envie seu cartão de embarque",
@@ -297,8 +297,8 @@
       },
       "deniedBoarding": "Negativa de embarque",
       "deniedBoardingOther": "(ou outras opções)",
-      "overbooking": "Overbooking",
-      "overbookingOther": "(preterição e outras situações)"
+      "overbooking": "Embarque negado",
+      "overbookingOther": "(overbooking)"
     },
     "step2": {
       "routeTitle": "Aeroportos",
@@ -337,7 +337,7 @@
       },
       "reassuranceCourt": "Ação em tribunal",
       "reassuranceFast": "Rápido e sem risco",
-      "reassuranceFee": "No win, no fee"
+      "reassuranceFee": "Só cobramos se você receber"
     },
     "connecting": {
       "title": "Voos de ligação",
@@ -395,7 +395,7 @@
         "noticeRequired": "Selecione quando foi informado do cancelamento.",
         "reasonRequired": "Selecione o motivo."
       },
-      "anacNote": "A Compensall aceita o atraso de mais de 4 horas. Esse pedido segue direto para tribunal. Atrasos de menos de 4 horas não entram."
+      "anacNote": "A Compensall aceita o atraso de mais de 4 horas. Levamos seu caso à Justiça. Atrasos de menos de 4 horas não entram."
     },
     "compensationEstimate": {
       "label": "Direitos pela ANAC",
@@ -450,7 +450,7 @@
       "brazilAmount": "R$ 9.000",
       "signAuthorise": "Ao assinar, você nos autoriza a tratar com a companhia aérea em seu nome.",
       "signatureMatchId": "Sua assinatura deve ser o mais parecida possível com a do seu documento de identificação.",
-      "noWinFee": "No win, no fee. Você só paga se recebermos a sua indenização.",
+      "noWinFee": "Só cobramos se você receber. Você só paga se recebermos a sua indenização.",
       "seeFees": "Ver os preços",
       "feesTitle": "Preços",
       "closeFees": "Fechar preços",
@@ -520,7 +520,7 @@
       "noFixedAmount": "Sem tabela fixa por atraso",
       "averageAmount": "R$ 9.000",
       "averageLabel": "Em média, por caso",
-      "averageBody": "Aceitamos atrasos de mais de 4 horas. O pedido segue direto para tribunal.",
+      "averageBody": "Aceitamos atrasos de mais de 4 horas. Levamos seu caso à Justiça.",
       "domestic": "Voo doméstico no Brasil. Em média, a indenização fica em R$ 9.000.",
       "international": "Voo com origem ou destino no Brasil. Em média, a indenização fica em R$ 9.000.",
       "outside": "Este trajeto não passa pelo Brasil. A Resolução ANAC nº 400 não é a regra deste voo. Vale a lei do país de partida.",
@@ -535,7 +535,7 @@
     "sectionTitleAccent": "frequentes",
     "pageTitle": "Indenização de voo",
     "pageTitleAccent": "FAQ",
-    "pageIntro": "O que a Resolução ANAC nº 400 garante no Brasil, como funciona o No win, no fee e como protegemos seus dados.",
+    "pageIntro": "O que a Resolução ANAC nº 400 garante no Brasil, como funciona o Só cobramos se você receber e como protegemos seus dados.",
     "default": [
       {
         "question": "Quem é a Compensall?",
@@ -547,7 +547,7 @@
       },
       {
         "question": "Quanto custa?",
-        "answer": "Nada adiantado. Trabalhamos no modelo No win, no fee: se ganharmos, a taxa é de 30% + impostos. Se não ganharmos, você não paga nada."
+        "answer": "Nada adiantado. Trabalhamos no modelo Só cobramos se você receber: se ganharmos, a taxa é de 30% + impostos. Se não ganharmos, você não paga nada."
       },
       {
         "question": "Posso pedir sozinho?",
@@ -578,7 +578,7 @@
         "answer": "O assistente acelera o pedido, e uma equipe de pessoas acompanha o caso, fala com a empresa aérea e segue até o fim."
       },
       {
-        "question": "O que significa No win, no fee?",
+        "question": "O que significa Só cobramos se você receber?",
         "answer": "Você não paga nada se não recuperarmos um valor. A taxa só incide quando o pedido dá certo."
       },
       {
@@ -626,8 +626,8 @@
     "summary": "As regras para utilizar a Compensall e enviar um pedido de indenização por voo."
   },
   "noWinNoFeePage": {
-    "pageTitle": "Acordo No win, no fee",
-    "breadcrumb": "Acordo No win, no fee",
+    "pageTitle": "Acordo Só cobramos se você receber",
+    "breadcrumb": "Acordo Só cobramos se você receber",
     "summary": "Só paga se recuperarmos com sucesso a sua indenização de voo."
   },
   "legal": {
@@ -638,10 +638,10 @@
     "subtitle": "Ajudamos passageiros no Brasil a exigir assistência, reembolso, reacomodação e a indenização da ANAC.",
     "missionTitle": "A nossa missão",
     "missionP1": "A Compensall deixa o pedido mais simples. Empresas aéreas demoram, recusam casos válidos e muita gente no Brasil não recebe a assistência, o reembolso ou a indenização da Resolução ANAC nº 400.",
-    "missionP2": "Cuidamos da documentação, da conversa com a empresa e dos próximos passos. Envie o cartão de embarque, confirme seus dados e deixe a equipe seguir com a regra No win, no fee.",
+    "missionP2": "Cuidamos da documentação, da conversa com a empresa e dos próximos passos. Envie o cartão de embarque, confirme seus dados e deixe a equipe seguir com a regra Só cobramos se você receber.",
     "whyChooseTitle": "Por que os passageiros nos escolhem",
     "whyChoose": [
-      "No win, no fee: sem custo se não houver sucesso",
+      "Só cobramos se você receber: sem custo se não houver sucesso",
       "Do cartão de embarque ao acompanhamento com a empresa aérea",
       "Taxa previsível. Não somos um escritório de advocacia",
       "Seus dados protegidos, com LGPD e RGPD",
@@ -710,7 +710,7 @@
       },
       {
         "title": "Transparência",
-        "body": "No win, no fee. Saberá sempre em que ponto está o seu pedido."
+        "body": "Só cobramos se você receber. Saberá sempre em que ponto está o seu pedido."
       }
     ],
     "scopeTitle": "O que a Compensall é, e o que não é",
@@ -718,14 +718,14 @@
     "cta": "Se o seu voo no Brasil atrasou, foi cancelado ou teve o embarque negado, a Resolução ANAC nº 400 pode garantir assistência e, na preterição, indenização que, em média, fica em R$ 9.000.",
     "ctaButton": "Vamos descobrir",
     "writtenBy": "Escrito por",
-    "shortBio": "Fundadora da Compensall. Ajuda passageiros a concluir pedidos de direitos de voo. No win, no fee.",
+    "shortBio": "Fundadora da Compensall. Ajuda passageiros a concluir pedidos de direitos de voo. Só cobramos se você receber.",
     "readStory": "Ler a história da Francisca",
     "meetTitle": "Conheça a Francisca",
     "meetBody": "A Francisca Albuquerque fundou a Compensall depois de quase dez anos trabalhando nos direitos dos passageiros aéreos na UE, do lado do passageiro."
   },
   "knowYourRights": {
     "heroTitle": "Conheça seus direitos",
-    "heroSubtitle": "O caso que a Compensall aceita é o atraso de mais de 4 horas. Esse pedido segue direto para tribunal.",
+    "heroSubtitle": "O caso que a Compensall aceita é o atraso de mais de 4 horas. Levamos seu caso à Justiça.",
     "whatHappenedTitle": "O que aconteceu no seu",
     "whatHappenedAccent": "voo?",
     "howItWorksTitle": "Como",
@@ -742,7 +742,7 @@
       },
       "flightDelay": {
         "title": "Atraso de voo",
-        "description": "Mais de 4 horas: é este o caso que seguimos, direto para tribunal. Em média, a indenização fica em R$ 9.000."
+        "description": "Mais de 4 horas: é este o caso que aceitamos. Podemos levar seu caso à Justiça. Em média, a indenização fica em R$ 9.000."
       },
       "missedConnection": {
         "title": "Conexão perdida",
@@ -770,9 +770,9 @@
     "title": "Preços e taxas",
     "breadcrumb": "Preços",
     "summary": "Sem custo para começar. A taxa só incide quando recuperamos um valor para você.",
-    "noWinNoFeeIntro": "No win, no fee:",
-    "noWinNoFeeBody": "Verificar a elegibilidade e utilizar o nosso site é gratuito. Se nos nomear para prosseguir a indenização, a nossa taxa aplica-se apenas quando o seu pedido for bem-sucedido, conforme estabelecido no nosso <noWinNoFeeAgreement>Acordo No win, no fee</noWinNoFeeAgreement>.",
-    "noWinNoFeeAgreement": "Acordo No win, no fee",
+    "noWinNoFeeIntro": "Só cobramos se você receber:",
+    "noWinNoFeeBody": "Verificar a elegibilidade e utilizar o nosso site é gratuito. Se nos nomear para prosseguir a indenização, a nossa taxa aplica-se apenas quando o seu pedido for bem-sucedido, conforme estabelecido no nosso <noWinNoFeeAgreement>Acordo Só cobramos se você receber</noWinNoFeeAgreement>.",
+    "noWinNoFeeAgreement": "Acordo Só cobramos se você receber",
     "successFeeTitle": "Taxa de sucesso",
     "successFeeDescription": "Quando recuperamos um valor em seu nome, descontamos a taxa de sucesso antes de transferir o restante. Você fica com pelo menos 70% do valor recuperado, antes dos impostos aplicáveis.",
     "tableCompensationRecovered": "Indenização recuperada",
@@ -798,7 +798,7 @@
   },
   "cta": {
     "title": "Verificação segura do pedido. Com apoio humano.",
-    "titleLine2": "No win, no fee.",
+    "titleLine2": "Só cobramos se você receber.",
     "subtitle": "O seu pedido é orientado por IA e apoiado por pessoas reais.",
     "subtitleLine2": "Rápido, seguro e simples desde o primeiro carregamento.",
     "body": "A taxa só é cobrada se recuperarmos um valor para você. A Compensall cuida do pedido, do cartão de embarque ao contato com a empresa aérea.",
@@ -812,17 +812,17 @@
   "passengerRights": {
     "rightsHeading": "Seus direitos pela",
     "rightsAccent": "Resolução ANAC nº 400",
-    "rightsIntro": "A Compensall aceita o atraso de mais de 4 horas. Esse pedido segue direto para tribunal.",
+    "rightsIntro": "A Compensall aceita o atraso de mais de 4 horas. Levamos seu caso à Justiça.",
     "uk261Card": {
       "title": "Atraso de mais de 4 horas",
       "body": "É este o caso que aceitamos. Em média, a indenização fica em R$ 9.000. Atrasos de menos de 4 horas não entram."
     },
     "ec261Card": {
-      "title": "Direto para tribunal",
-      "body": "O pedido segue direto para tribunal. A empresa deve oferecer reacomodação, reembolso integral ou outro transporte."
+      "title": "Levamos seu caso à Justiça",
+      "body": "Levamos seu caso à Justiça. A empresa deve oferecer reacomodação, reembolso integral ou outro transporte."
     },
     "rightsDetailP1": "Com mais de 4 horas de atraso, no cancelamento, na interrupção ou na perda de conexão causada pela empresa, você escolhe reacomodação, reembolso integral ou outro transporte. Se a empresa já sabe que o atraso vai passar de 4 horas, as opções devem ser oferecidas na hora.",
-    "rightsDetailP2": "Em média, a indenização fica em R$ 9.000. A Compensall organiza o pedido com a regra No win, no fee.",
+    "rightsDetailP2": "Em média, a indenização fica em R$ 9.000. A Compensall organiza o pedido com a regra Só cobramos se você receber.",
     "eligibilityHeading": "Quando pedir",
     "eligibilityAccent": "ajuda?",
     "eligibilityIntro": "O pedido faz sentido quando estas condições se encaixam na sua viagem.",
@@ -836,8 +836,8 @@
         "body": "O atraso passou de 4 horas. É este o pedido que a Compensall aceita."
       },
       "airlineResponsibility": {
-        "title": "Pedido para tribunal",
-        "body": "O atraso de mais de 4 horas não fica na assistência do aeroporto. Seguimos o pedido direto para tribunal."
+        "title": "Caso na Justiça",
+        "body": "O atraso de mais de 4 horas não fica na assistência do aeroporto. Levamos seu caso à Justiça."
       },
       "validBooking": {
         "title": "Você se apresentou",
@@ -883,19 +883,19 @@
   "metadata": {
     "site": {
       "title": "Compensall – Voo atrasado ou cancelado no Brasil",
-      "description": "Atraso, cancelamento ou negativa de embarque: assistência, reembolso ou reacomodação pela Resolução ANAC nº 400. No win, no fee."
+      "description": "Atraso, cancelamento ou negativa de embarque: assistência, reembolso ou reacomodação pela Resolução ANAC nº 400. Só cobramos se você receber."
     },
     "home": {
-      "title": "Voo atrasado mais de 4 horas? A Compensall segue o pedido para tribunal",
-      "description": "A Compensall aceita atrasos de mais de 4 horas no Brasil. Esse pedido segue direto para tribunal. No win, no fee."
+      "title": "Verifique se você tem direito a indenização",
+      "description": "A Compensall aceita atrasos de mais de 4 horas no Brasil. Levamos seu caso à Justiça. Só cobramos se você receber."
     },
     "faq": {
       "title": "Perguntas frequentes sobre indenização de voo",
-      "description": "Perguntas sobre a Resolução ANAC nº 400, assistência, preterição, No win, no fee e como a Compensall trata o pedido."
+      "description": "Perguntas sobre a Resolução ANAC nº 400, assistência, preterição, Só cobramos se você receber e como a Compensall trata o pedido."
     },
     "about": {
       "title": "Sobre a Compensall e a indenização de voo",
-      "description": "A Compensall ajuda passageiros no Brasil a pedir assistência, reembolso, reacomodação e a indenização da ANAC. No win, no fee."
+      "description": "A Compensall ajuda passageiros no Brasil a pedir assistência, reembolso, reacomodação e a indenização da ANAC. Só cobramos se você receber."
     },
     "author": {
       "title": "Francisca Albuquerque, fundadora da Compensall",
@@ -906,7 +906,7 @@
       "description": "Alimentação a partir de 2 horas, hospedagem a partir de 4 horas se houver pernoite, e indenização que, em média, fica em R$ 9.000 na preterição."
     },
     "prices": {
-      "title": "Preços, taxas e No win, no fee",
+      "title": "Preços, taxas e Só cobramos se você receber",
       "description": "Sem custo para começar. A taxa só incide se recuperarmos um valor. No Brasil, a regra é a Resolução ANAC nº 400."
     },
     "blog": {
@@ -938,8 +938,8 @@
       "description": "Procuração que autoriza a Compensall a cuidar do pedido com base na Resolução ANAC nº 400 e no Código de Defesa do Consumidor."
     },
     "noWinNoFee": {
-      "title": "Acordo No win, no fee",
-      "description": "Acordo No win, no fee da Compensall. Só paga se recuperarmos com sucesso a sua indenização."
+      "title": "Acordo Só cobramos se você receber",
+      "description": "Acordo Só cobramos se você receber da Compensall. Só paga se recuperarmos com sucesso a sua indenização."
     },
     "privacyDataConsent": {
       "title": "Consentimento de privacidade e dados",
@@ -1050,10 +1050,10 @@
     "airportTitle": "Direitos do passageiro em {name}",
     "airlineMetaTitle": "Indenização de voo {name}",
     "airportMetaTitle": "Indenização de voo {name}",
-    "airlineIntroP1": "Se o voo {name} atrasou mais de 4 horas, a Compensall aceita o caso e o pedido segue direto para tribunal. Em média, a indenização fica em R$ 9.000.",
-    "airlineIntroP2": "A Compensall verifica a sua elegibilidade em minutos. Envie o cartão de embarque ou introduza os dados do voo — No win, no fee.",
+    "airlineIntroP1": "Se o voo {name} atrasou mais de 4 horas, a Compensall aceita o caso e levamos seu caso à Justiça. Em média, a indenização fica em R$ 9.000.",
+    "airlineIntroP2": "A Compensall verifica a sua elegibilidade em minutos. Envie o cartão de embarque ou introduza os dados do voo — Só cobramos se você receber.",
     "airportIntroP1": "Se o problema foi em {name} ou o voo saiu do Brasil, a Resolução ANAC nº 400 pode garantir assistência, reembolso ou reacomodação. A tabela europeia por distância não é a regra brasileira.",
-    "airportIntroP2": "A Compensall ajuda-o a verificar o seu pedido em minutos. Comece com o cartão de embarque ou os dados do voo — No win, no fee.",
+    "airportIntroP2": "A Compensall ajuda-o a verificar o seu pedido em minutos. Comece com o cartão de embarque ou os dados do voo — Só cobramos se você receber.",
     "sectionRights": "Os seus direitos de passageiro",
     "sectionTips": "Dicas para reclamar",
     "airlineCardDescription": "Atraso, cancelamento ou embarque recusado na {name}? Verifique o seu pedido em minutos.",
@@ -1066,19 +1066,19 @@
     "faqAmountAnswer": "Em média, a indenização fica em R$ 9.000. A ANAC não usa 250, 400 ou 600 euros por distância.",
     "faqRejectedAirlineQuestion": "E se a {name} já rejeitou o meu pedido?",
     "faqRejectedAirportQuestion": "E se a companhia já rejeitou o meu pedido?",
-    "faqRejectedAnswer": "Uma rejeição não significa sempre que não tem direitos. Analisamos o seu caso e podemos avançar com pedidos válidos. No win, no fee.",
+    "faqRejectedAnswer": "Uma rejeição não significa sempre que não tem direitos. Analisamos o seu caso e podemos avançar com pedidos válidos. Só cobramos se você receber.",
     "faqDeadlineQuestion": "Há um prazo para reclamar?",
     "faqDeadlineAnswer": "Os prazos variam consoante o país (muitas vezes vários anos). Verifique o mais cedo possível para avaliarmos as suas opções.",
     "faqSafeQuestion": "É seguro partilhar o meu cartão de embarque?",
     "faqSafeAnswer": "Sim. Os seus dados são tratados de forma segura e usados apenas para avaliar e tratar o seu pedido.",
     "claimHeadlineAirline": "Pronto para reclamar contra a {name}?",
     "claimHeadlineAirport": "Pronto para verificar o seu pedido a partir de {name}?",
-    "claimSubheadline": "Use o assistente de cartão de embarque na página inicial. É rápido, seguro e No win, no fee.",
+    "claimSubheadline": "Use o assistente de cartão de embarque na página inicial. É rápido, seguro e Só cobramos se você receber.",
     "breadcrumbCatalog": "Companhias e aeroportos",
     "notFoundAirline": "Companhia não encontrada | Compensall",
     "notFoundAirport": "Aeroporto não encontrado | Compensall",
     "brazilNotice": "Neste site em português do Brasil, um voo no Brasil segue a Resolução ANAC nº 400. O texto sobre a companhia ou o aeroporto pode descrever a regra europeia ou britânica quando o voo sai de lá.",
-    "brazilRights": "No Brasil, a Compensall aceita o atraso de mais de 4 horas e o pedido segue direto para tribunal. Em média, a indenização fica em R$ 9.000. A Resolução ANAC nº 400, alterada pela Resolução nº 813/2026, também prevê alimentação a partir de 2 horas e hospedagem a partir de 4 horas, se houver pernoite.",
+    "brazilRights": "No Brasil, a Compensall aceita o atraso de mais de 4 horas e levamos seu caso à Justiça. Em média, a indenização fica em R$ 9.000. A Resolução ANAC nº 400, alterada pela Resolução nº 813/2026, também prevê alimentação a partir de 2 horas e hospedagem a partir de 4 horas, se houver pernoite.",
     "brazilTips": "Guarde o cartão de embarque, o comprovante da reserva e anote o horário em que você chegou ao aeroporto. Se a empresa oferecer voucher, confirme se isso é assistência ou a indenização da preterição. Quanto antes o pedido for feito, mais fácil reunir essas provas."
   },
   "notFoundPage": {
