@@ -20,6 +20,7 @@ import { lookupAirlineByCarrierCode } from "@/lib/lookup-airline";
 import { formatRouteLabel, lookupAirportByIata, normalizeIata } from "@/lib/lookup-airport";
 import { toDateInputValue } from "@/lib/resolve-boarding-pass-references";
 import { isClaimResumeToken } from "@/lib/claim-draft-token";
+import { generateTrackingNumber } from "@/lib/claim-tracking";
 import { poaPdfFileName } from "@/lib/build-signed-poa-pdf";
 import {
   WHATSAPP_LEAD_CAMPAIGN,
@@ -959,4 +960,65 @@ export async function syncWhatsAppLeadToOdoo(
     extraTagNames: tags,
   });
   return { lead, created: true };
+}
+
+export async function createWhatsAppFlowTicket(input: {
+  name: string;
+  email: string;
+  flightNumber: string;
+  flightDate: string;
+  phone: string;
+}): Promise<OdooHelpdeskTicketSummary | null> {
+  if (!isOdooConfigured()) {
+    return null;
+  }
+
+  const config = getOdooConfig();
+  const teamIdRaw = process.env.ODOO_HELPDESK_TEAM_ID?.trim();
+  const teamId = teamIdRaw ? Number.parseInt(teamIdRaw, 10) : 2;
+  const name = input.name.trim();
+  const parts = name.split(/\s+/).filter(Boolean);
+  const firstName = parts[0] ?? "";
+  const lastName = parts.slice(1).join(" ");
+  const flightNumber = input.flightNumber.trim().toUpperCase();
+  const flightDate = toDateInputValue(input.flightDate);
+  const email = input.email.trim();
+  const phone = input.phone.trim();
+  const trackingNumber = generateTrackingNumber();
+  const carrier = flightNumber.match(/^[A-Z]{2,3}/)?.[0] ?? "";
+  const airline = carrier ? lookupAirlineByCarrierCode(carrier) : null;
+
+  const values: Record<string, unknown> = {
+    name: `Compensall WhatsApp ${trackingNumber} — ${flightNumber || "flight"}`,
+    partner_name: name,
+    team_id: Number.isFinite(teamId) ? teamId : 2,
+    description: [
+      "Source: WhatsApp form",
+      `Name: ${name}`,
+      email ? `Email: ${email}` : null,
+      phone ? `Phone: ${phone}` : null,
+      flightNumber ? `Flight number: ${flightNumber}` : null,
+      flightDate ? `Flight date: ${flightDate}` : null,
+    ]
+      .filter((line) => line !== null)
+      .join("\n"),
+  };
+
+  if (email) {
+    values.partner_email = email;
+    values.x_studio_email = email;
+  }
+  if (firstName) values.x_studio_first_name = firstName;
+  if (lastName) values.x_studio_last_name = lastName;
+  if (phone) {
+    values.partner_phone = phone;
+    values.x_studio_phone = phone;
+  }
+  if (flightNumber) values.x_studio_flight_number = flightNumber;
+  if (flightDate) values.x_studio_flight_date = flightDate;
+  if (airline) values.x_studio_airline = airline;
+
+  return odooCreateHelpdeskTicket(values, {
+    extraTagNames: [WHATSAPP_LEAD_TAG, config?.submittedTagName],
+  });
 }

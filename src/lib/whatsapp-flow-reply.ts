@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
+import { createWhatsAppFlowTicket } from "@/lib/odoo-crm-lead";
 
 const GRAPH_VERSION = "v23.0";
 const FLOW_NAME = "WhatsApp form Flight_7d08a";
@@ -125,6 +126,12 @@ type InboundMessage = {
   id?: string;
   type?: string;
   text?: { body?: string };
+  interactive?: {
+    type?: string;
+    nfm_reply?: {
+      response_json?: string;
+    };
+  };
 };
 
 export async function replyToWhatsAppMessages(payload: unknown): Promise<void> {
@@ -149,11 +156,92 @@ export async function replyToWhatsAppMessages(payload: unknown): Promise<void> {
         continue;
       }
       for (const message of value?.messages ?? []) {
-        if (message.type !== "text" || !message.from || !message.id) continue;
-        if (!rememberMessage(message.id)) continue;
-        await sendFlow(token, phoneNumberId, message.from, replyFor(message.text?.body ?? ""));
+        if (!message.from || !message.id || !rememberMessage(message.id)) continue;
+        if (message.type === "text") {
+          await sendFlow(token, phoneNumberId, message.from, replyFor(message.text?.body ?? ""));
+          continue;
+        }
+        if (message.type === "interactive" && message.interactive?.type === "nfm_reply") {
+          await openTicketFromFlow(token, phoneNumberId, message.from, message.interactive.nfm_reply?.response_json);
+        }
       }
     }
+  }
+}
+
+function pickField(record: Record<string, unknown>, keys: string[]): string {
+  for (const key of keys) {
+    const value = record[key];
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  const wanted = new Set(keys.map((key) => key.toLowerCase()));
+  for (const [key, value] of Object.entries(record)) {
+    if (!wanted.has(key.toLowerCase())) continue;
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return "";
+}
+
+function flowAnswers(raw: string | undefined): { name: string; email: string; flightNumber: string; flightDate: string } {
+  let record: Record<string, unknown> = {};
+  try {
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      record = parsed as Record<string, unknown>;
+    }
+  } catch {
+    record = {};
+  }
+
+  return {
+    name: pickField(record, ["Name", "full_name", "fullName", "nome"]),
+    email: pickField(record, ["Email", "email", "e-mail"]),
+    flightNumber: pickField(record, ["Flight_Number", "FlightNumber", "flight_number", "flight", "Voo"]),
+    flightDate: pickField(record, ["Flight_Date", "FlightDate", "flight_date", "Date", "Data"]),
+  };
+}
+
+async function openTicketFromFlow(
+  token: string,
+  phoneNumberId: string,
+  from: string,
+  responseJson: string | undefined,
+): Promise<void> {
+  const answers = flowAnswers(responseJson);
+  const phone = from.startsWith("+") ? from : `+${from}`;
+  try {
+    const ticket = await createWhatsAppFlowTicket({ ...answers, phone });
+    const reference = ticket?.name ?? "";
+    await sendText(
+      token,
+      phoneNumberId,
+      from,
+      reference
+        ? `Recebemos os dados do seu voo. A referência é ${reference}.`
+        : "Recebemos os dados do seu voo.",
+    );
+  } catch (error) {
+    console.error("[whatsapp-flow] ticket failed:", error instanceof Error ? error.message : error);
+  }
+}
+
+async function sendText(token: string, phoneNumberId: string, to: string, body: string): Promise<void> {
+  const response = await fetch(`https://graph.facebook.com/${GRAPH_VERSION}/${phoneNumberId}/messages`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      messaging_product: "whatsapp",
+      recipient_type: "individual",
+      to,
+      type: "text",
+      text: { body },
+    }),
+  });
+  if (!response.ok) {
+    console.error("[whatsapp-flow] text failed:", response.status);
   }
 }
 
